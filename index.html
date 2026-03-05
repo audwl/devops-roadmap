@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+  h1 { text-align: center; font-size: 1.5rem; margin-bottom: 20px; color: #7dd3fc; letter-spacing: 1px; }
+
+  .phase { margin-bottom: 28px; }
+  .phase-title {
+    font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    padding: 6px 14px; border-radius: 6px; margin-bottom: 10px; display: inline-block;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th {
+    background: #1e293b; color: #94a3b8; font-weight: 600;
+    padding: 10px 12px; text-align: left; border-bottom: 2px solid #334155;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid #1e293b; vertical-align: top; line-height: 1.5; }
+  tr:hover td { background: #1e293b88; }
+
+  .month {
+    font-size: 1rem; font-weight: 700; color: #fff;
+    width: 40px; text-align: center;
+  }
+  .badge {
+    display: inline-block; font-size: 0.72rem; padding: 2px 8px;
+    border-radius: 999px; font-weight: 600; white-space: nowrap;
+  }
+  .none { background: #1e293b; color: #64748b; }
+
+  /* Phase colors */
+  .p1 { background: #0e4429; color: #4ade80; }
+  .p1-badge { background: #14532d; color: #86efac; }
+  .p1 td { border-left: 3px solid #22c55e; }
+
+  .p2 { background: #1e3a5f; color: #60a5fa; }
+  .p2-badge { background: #1e3a8a; color: #93c5fd; }
+  .p2 td { border-left: 3px solid #3b82f6; }
+
+  .p3 { background: #3b1f6e; color: #c084fc; }
+  .p3-badge { background: #4c1d95; color: #d8b4fe; }
+  .p3 td { border-left: 3px solid #a855f7; }
+
+  .p4 { background: #7c2d12; color: #fb923c; }
+  .p4-badge { background: #9a3412; color: #fdba74; }
+  .p4 td { border-left: 3px solid #f97316; }
+
+  .p5 { background: #164e63; color: #22d3ee; }
+  .p5-badge { background: #155e75; color: #67e8f9; }
+  .p5 td { border-left: 3px solid #06b6d4; }
+
+  .p6 { background: #713f12; color: #fbbf24; }
+  .p6-badge { background: #92400e; color: #fcd34d; }
+  .p6 td { border-left: 3px solid #f59e0b; }
+
+  .check-col { width: 60px; text-align: center; }
+  .checkbox {
+    width: 20px; height: 20px; border-radius: 4px; border: 2px solid #475569;
+    cursor: pointer; appearance: none; background: transparent;
+    transition: all 0.2s;
+  }
+  .checkbox:checked { background: #22c55e; border-color: #22c55e; }
+  .checkbox:checked::after { content: '✓'; display: block; color: white; text-align: center; font-size: 13px; line-height: 16px; }
+
+  .phase-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+    padding: 5px 12px; border-radius: 5px; margin-bottom: 8px; display: inline-block;
+  }
+</style>
+</head>
+<body>
+<h1>🚀 DevOps 24개월 학습 로드맵</h1>
+
+<script>
+  const phases = [
+    {
+      name: "Phase 1 — Linux & 네트워킹 기초", cls: "p1", labelCls: "p1-badge",
+      rows: [
+        [1, "Linux 기본 명령어, 파일/권한, 사용자", "로컬 Ubuntu VM 또는 AWS EC2 접속, 기본 서버 환경 구성", "없음"],
+        [2, "Networking 기초 (TCP/IP, HTTP, DNS, Firewall, LB), Git 기초", "GitHub Repository 생성, Commit/Branch 실습", "없음"],
+        [3, "Linux 서비스 관리, Shell Script 기초", "간단한 서비스 배포 + 스크립트 자동화", "리눅스마스터 2급 준비"],
+        [4, "Linux 고급 관리, 사용자/권한/서비스 운영", "EC2 서버 서비스 배포, cron job 실습", "리눅스마스터 2급 시험"],
+        [5, "리눅스마스터 1급 심화 학습, Shell Script 고급", "서비스 모니터링", "리눅스마스터 1급 준비"],
+        [6, "Linux 실무 능력 완성", "서비스 운영 + 보안 설정 실습", "리눅스마스터 1급 시험"],
+      ]
+    },
+    {
+      name: "Phase 2 — Terraform & IaC", cls: "p2", labelCls: "p2-badge",
+      rows: [
+        [7, "Terraform 기본, AWS 인프라 코드 이해", "AWS EC2/SG/VPC 배포 자동화", "Terraform Associate 준비"],
+        [8, "Terraform 모듈, State 관리", "AWS 기반 작은 서비스 인프라 코드화", "Terraform Associate"],
+      ]
+    },
+    {
+      name: "Phase 3 — Docker & CI/CD", cls: "p3", labelCls: "p3-badge",
+      rows: [
+        [9, "Docker 컨테이너 기본", "Docker 이미지 빌드, 컨테이너 배포", "없음"],
+        [10, "Docker Compose, 간단 CI/CD 연동", "GitHub Actions/Jenkins로 자동 배포", "없음"],
+        [11, "CI/CD 심화", "AWS EC2 + Docker + CI/CD 통합", "Terraform Associate 시험"],
+      ]
+    },
+    {
+      name: "Phase 4 — Kubernetes (CKA/CKS)", cls: "p4", labelCls: "p4-badge",
+      rows: [
+        [12, "Kubernetes 기본 개념", "Minikube로 Cluster 구성, Pod/Service 배포", "CKA 준비"],
+        [13, "Kubernetes 리소스 관리, ConfigMap/Secret", "간단 웹 서비스 K8s 배포", "CKA"],
+        [14, "K8s 네트워킹, RBAC", "Cluster 운영, Role 기반 접근제어 적용", "CKA"],
+        [15, "CKA 심화, Autoscaling", "Terraform + K8s 통합 배포 자동화", "CKA 시험"],
+        [16, "K8s 보안, Network Policy", "Cluster 보안 강화 실습", "CKS 준비"],
+        [17, "K8s 이미지 취약점, 런타임 보안", "이미지 스캐닝, Pod 보안 적용", "CKS"],
+      ]
+    },
+    {
+      name: "Phase 5 — 멀티클라우드", cls: "p5", labelCls: "p5-badge",
+      rows: [
+        [18, "AWS Security, IAM, VPC", "GuardDuty, CloudTrail 연동", "AWS Security Specialty (옵션)"],
+        [19, "GCP DevOps 환경 이해", "GCP Cloud Build + Kubernetes 연동", "GCP DevOps Engineer 준비"],
+        [20, "Azure DevOps 환경 이해", "Azure Pipelines 연습", "Azure DevOps Engineer Expert 준비"],
+        [21, "멀티클라우드 CI/CD 파이프라인", "AWS + GCP 연동 배포 프로젝트", "선택: GCP/Azure 인증"],
+      ]
+    },
+    {
+      name: "Phase 6 — Agile & 포트폴리오", cls: "p6", labelCls: "p6-badge",
+      rows: [
+        [22, "Agile/Scrum 이해", "작은 팀 단위 DevOps 프로세스 시뮬레이션", "ScrumMaster / SAFe"],
+        [23, "DevOps + 팀 운영 실습", "CI/CD, K8s, Terraform 통합 운영", "ScrumMaster / SAFe"],
+        [24, "포트폴리오 정리", "전체 프로젝트 정리, GitHub/블로그 포트폴리오화", "전체 자격증 정리 완료"],
+      ]
+    },
+  ];
+
+  function buildTable() {
+    let html = '';
+    phases.forEach(phase => {
+      html += `<div class="phase">
+        <div class="phase-label ${phase.labelCls}">▸ ${phase.name}</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px">월</th>
+              <th>학습 목표</th>
+              <th>실습 목표</th>
+              <th>자격증 목표</th>
+              <th class="check-col">완료</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      phase.rows.forEach(([m, learn, practice, cert]) => {
+        const certHtml = cert === '없음'
+          ? `<span class="badge none">없음</span>`
+          : `<span class="badge ${phase.labelCls}">${cert}</span>`;
+        const saved = localStorage.getItem ? '' : '';
+        html += `<tr class="${phase.cls}">
+          <td class="month">${m}</td>
+          <td>${learn}</td>
+          <td>${practice}</td>
+          <td>${certHtml}</td>
+          <td class="check-col"><input type="checkbox" class="checkbox" data-month="${m}" onchange="save(this)"></td>
+        </tr>`;
+      });
+      html += `</tbody></table></div>`;
+    });
+    document.body.insertAdjacentHTML('beforeend', html);
+  }
+
+  function save(el) {
+    try { localStorage.setItem('m'+el.dataset.month, el.checked); } catch(e){}
+  }
+  function loadChecks() {
+    document.querySelectorAll('.checkbox').forEach(cb => {
+      try {
+        const v = localStorage.getItem('m'+cb.dataset.month);
+        if (v === 'true') cb.checked = true;
+      } catch(e){}
+    });
+  }
+
+  buildTable();
+  loadChecks();
+</script>
+</body>
+</html>
